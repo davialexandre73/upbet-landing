@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>UPBET — Ganhe Rodadas Grátis</title>
+
+  <!-- Fonte -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#050505;
+      --card:#0f0f0f;
+      --teal:#00d0c2; /* cor principal da marca - ajuste se quiser */
+      --accent:#ffffff;
+      --muted:#bdbdbd;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#000 0%, #080808 60%);
+      color:var(--accent);
+      font-family:'Montserrat',sans-serif;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* CONTAINER */
+    .wrap{
+      max-width:1150px;
+      margin:0 auto;
+      padding:24px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:14px 0;
+    }
+    header .logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    header .logo img{ height:48px; display:block; }
+    header nav{ display:flex; gap:12px; align-items:center;}
+    .btn-primary{
+      display:inline-block;
+      background:var(--teal);
+      color:#000;
+      padding:12px 18px;
+      border-radius:10px;
+      font-weight:700;
+      text-decoration:none;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      transform-origin:center;
+      transition: transform .18s ease, box-shadow .18s;
+    }
+    .btn-primary:hover{ transform:translateY(-4px); box-shadow: 0 14px 30px rgba(0,0,0,0.55); }
+
+    /* HERO */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:32px;
+      align-items:center;
+      margin-top:18px;
+    }
+    .hero-left{
+      padding:36px;
+    }
+    .tag{
+      display:inline-block;
+      background:var(--teal);
+      color:#002;
+      padding:6px 12px;
+      border-radius:999px;
+      font-weight:700;
+      margin-bottom:18px;
+      font-size:14px;
+    }
+    .hero h1{
+      font-size:48px;
+      line-height:1;
+      margin:0 0 12px;
+      font-weight:900;
+      letter-spacing:-1px;
+    }
+    .hero p{
+      color:var(--muted);
+      margin:0 0 20px;
+      font-size:16px;
+    }
+    .offer{
+      background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border-radius:12px;
+      padding:16px;
+      display:inline-flex;
+      gap:16px;
+      align-items:center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+    }
+    .offer .headline{ font-weight:800; color:var(--teal); font-size:18px;}
+    .offer small{display:block;color:var(--muted);font-size:13px}
+
+    /* FORM / CTA */
+    .card{
+      background:var(--card);
+      padding:22px;
+      border-radius:12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      position:relative;
+      overflow:hidden;
+    }
+    .countdown{
+      display:flex;
+      gap:8px;
+      justify-content:center;
+      margin-bottom:14px;
+    }
+    .countdown .seg{
+      background:var(--glass);
+      padding:10px 12px;
+      border-radius:8px;
+      min-width:62px;
+      text-align:center;
+      font-weight:800;
+      color:var(--accent);
+    }
+    form{ display:flex; flex-direction:column; gap:10px; align-items:stretch; }
+    input, select{
+      padding:12px 14px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.04);
+      background:transparent;
+      color:var(--accent);
+      outline:none;
+      font-weight:600;
+    }
+    .row{ display:flex; gap:8px; }
+    .row input{ flex:1 }
+    .actions{ display:flex; gap:10px; margin-top:6px; }
+    .whatsapp{
+      background: linear-gradient(90deg,#12b886,#06a77a);
+      color:#fff;
+      text-decoration:none;
+      padding:12px;
+      border-radius:10px;
+      text-align:center;
+      font-weight:800;
+      flex:1;
+    }
+    .email-btn{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.08);
+      color:var(--accent);
+      padding:12px;
+      border-radius:10px;
+      text-align:center;
+      flex:1;
+      font-weight:700;
+    }
+
+    /* BENEFÍCIOS */
+    .features{
+      display:flex;
+      gap:14px;
+      margin-top:28px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .feat{
+      background:var(--glass);
+      padding:14px 16px;
+      border-radius:12px;
+      min-width:180px;
+      text-align:center;
+      font-weight:700;
+      color:var(--accent);
+    }
+
+    /* PROVA SOCIAL / IMAGENS */
+    .gallery{
+      margin-top:26px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .gallery img{ height:86px; border-radius:10px; border: 2px solid rgba(255,255,255,0.03); }
+
+    /* RODAPÉ E AVISOS */
+    .warning{
+      margin-top:26px;
+      background:#fff;
+      color:#000;
+      padding:16px;
+      border-radius:12px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .warning img{ height:44px; }
+    .legal{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:13px;
+      text-align:center;
+    }
+    footer{ margin-top:34px; padding:26px 0; text-align:center; color:var(--muted); font-size:13px; }
+
+    /* Responsivo */
+    @media (max-width:980px){
+      .hero{ grid-template-columns: 1fr; }
+      .card{ order:2; margin-top:14px; }
+    }
+    @media (max-width:520px){
+      .hero h1{ font-size:32px }
+      .tag{ font-size:13px }
+      .countdown .seg{ min-width:52px; padding:8px 10px }
+      header .logo img{ height:40px }
+    }
+
+    /* pequenas animações */
+    .fadeIn { animation:fadeIn .9s ease both; }
+    .pop { transform:translateY(0); transition: transform .4s cubic-bezier(.2,.9,.3,1); }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(12px)} to {opacity:1; transform:none} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- HEADER -->
+    <header>
+      <div class="logo">
+        <img src="Logotipo_upbet-1.png" alt="UpBet logo" />
+      </div>
+      <nav>
+        <a class="btn-primary" href="#cadastro">CADASTRE-SE AGORA</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left fadeIn">
+        <span class="tag">OFERTA LIMITADA</span>
+        <h1>GANHE RODADAS GRÁTIS<br><small style="font-weight:700;color:var(--muted);font-size:18px">ao depositar na sua primeira aposta</small></h1>
+        <p>A UpBet te dá vantagem imediata: faça seu primeiro depósito e libere rodadas grátis para jogar nas melhores slots. Pagamentos rápidos, suporte 24/7 e segurança total.</p>
+
+        <div class="offer" aria-hidden>
+          <div style="display:flex;flex-direction:column;">
+            <span class="headline">BÔNUS EXCLUSIVO</span>
+            <small>Oferta válida por tempo limitado — não perca</small>
+          </div>
+        </div>
+
+        <div class="features">
+          <div class="feat">🎰 Rodadas grátis</div>
+          <div class="feat">⚡ Saques rápidos</div>
+          <div class="feat">🔒 Pagamento seguro</div>
+        </div>
+
+        <div class="gallery" aria-hidden>
+          <!-- substitua por imagens suas -->
+          <img src="IMG_6586.PNG" alt="screenshot 1">
+          <img src="IMG_0022.PNG" alt="screenshot 2">
+          <img src="IMG_0019.PNG" alt="screenshot 3">
+        </div>
+      </div>
+
+      <!-- CARD DE CADASTRO / CTA -->
+      <aside class="card pop fadeIn" id="cadastro" style="--delay:0.2s">
+        <div style="text-align:center; margin-bottom:10px">
+          <img src="Logotipo_upbet-1.png" alt="UpBet" style="height:44px; opacity:0.98">
+        </div>
+
+        <!-- contador -->
+        <div style="text-align:center; margin-bottom:8px; font-weight:800; color:var(--muted); font-size:13px">Bônus expira em</div>
+        <div class="countdown" id="countdown">
+          <div class="seg" id="hrs">00</div>
+          <div class="seg" id="mins">00</div>
+          <div class="seg" id="secs">00</div>
+        </div>
+
+        <!-- Form de whatsapp (abre conversa com mensagem pronta) -->
+        <form id="whatsappForm">
+          <input type="text" id="nome" placeholder="Nome completo" required>
+          <input type="tel" id="telefone" placeholder="Telefone (ex: 21999998888)" required>
+          <input type="email" id="email" placeholder="E-mail" required>
+
+          <div class="actions">
+            <a class="whatsapp" id="whatsappBtn" href="#" type="button">Cadastrar via WhatsApp</a>
+            <button class="email-btn" id="emailSubmit" type="button">Enviar por E-mail</button>
+          </div>
+        </form>
+
+        <p style="font-size:12px; color:var(--muted); margin-top:12px; text-align:center">
+          Ao cadastrar-se você concorda com os <strong>Termos de Uso</strong> e <strong>Política de Privacidade</strong>. Oferta válida somente para novos usuários. Proibido para menores de 18 anos.
+        </p>
+
+        <!-- imagens legais / 18+ -->
+        <div style="display:flex; gap:8px; margin-top:12px; justify-content:center; align-items:center;">
+          <img src="+18_1.png" alt="18+" style="height:46px;">
+          <img src="1 (1).png" alt="conar/upbet" style="height:46px;">
+        </div>
+      </aside>
+    </section>
+
+    <!-- AVISO RESPONSÁVEL -->
+    <div class="warning fadeIn" style="margin-top:28px;">
+      <img src="Logotipo_upbet-1.png" alt="UpBet" style="height:42px;">
+      <div>
+        <strong>JOGUE COM RESPONSABILIDADE</strong>
+        <div style="color:#222; font-weight:700; background:#fff; display:inline-block; padding:4px 8px; border-radius:6px; margin-top:6px">Proibido para menores de 18 anos</div>
+      </div>
+    </div>
+
+    <div class="legal">
+      <p>Solicitação de autorização SPA nº 0057/2024. Cassinos online não são renda extra — há riscos de perdas.</p>
+    </div>
+
+    <footer>
+      © <span id="year"></span> UPBET — Todos os direitos reservados · <a href="#" style="color:var(--teal); text-decoration:none">Termos</a> · <a href="#" style="color:var(--teal); text-decoration:none">Política de Privacidade</a>
+    </footer>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script>
+    // ano automatico
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // CONTADOR (ajuste inicial aqui)
+    (function(){
+      // tempo restante em segundos (3 horas)
+      let tempo = 3 * 60 * 60;
+
+      function atualiza(){
+        if(tempo < 0){
+          document.getElementById('hrs').textContent = '00';
+          document.getElementById('mins').textContent = '00';
+          document.getElementById('secs').textContent = '00';
+          return;
+        }
+        const h = Math.floor(tempo / 3600);
+        const m = Math.floor((tempo % 3600) / 60);
+        const s = tempo % 60;
+        document.getElementById('hrs').textContent = String(h).padStart(2,'0');
+        document.getElementById('mins').textContent = String(m).padStart(2,'0');
+        document.getElementById('secs').textContent = String(s).padStart(2,'0');
+        tempo--;
+      }
+      atualiza();
+      setInterval(atualiza, 1000);
+    })();
+
+    // WHATSAPP + ENVIO POR E-MAIL via formsubmit (sem usar servidor)
+    (function(){
+      const whatsappBtn = document.getElementById('whatsappBtn');
+      const emailBtn = document.getElementById('emailSubmit');
+
+      // número em formato internacional (55 + DDD + número)
+      const numeroWhats = "5521987809205";
+
+      whatsappBtn.addEventListener('click', function(e){
+        e.preventDefault();
+        const nome = encodeURIComponent(document.getElementById('nome').value || '');
+        const tel  = encodeURIComponent(document.getElementById('telefone').value || '');
+        const email= encodeURIComponent(document.getElementById('email').value || '');
+        if(!nome || !tel || !email){
+          alert('Preencha nome, telefone e e-mail antes de continuar.');
+          return;
+        }
+        const mensagem = `Olá! Gostaria de me cadastrar na UPBET.%0ANome: ${nome}%0ATelefone: ${tel}%0AEmail: ${email}%0AOferta: GANHE RODADAS GRÁTIS AO DEPOSITAR`;
+        const url = `https://wa.me/${numeroWhats}?text=${mensagem}`;
+        window.open(url, '_blank');
+      });
+
+      emailBtn.addEventListener('click', function(e){
+        e.preventDefault();
+        const nome = document.getElementById('nome').value;
+        const telefone  = document.getElementById('telefone').value;
+        const email = document.getElementById('email').value;
+        if(!nome || !telefone || !email){
+          alert('Preencha nome, telefone e e-mail antes de continuar.');
+          return;
+        }
+
+        // montar um POST para FormSubmit (envia pra suporteharvey@gmail.com)
+        const formData = new FormData();
+        formData.append('Nome', nome);
+        formData.append('Telefone', telefone);
+        formData.append('Email', email);
+        formData.append('_captcha', 'false'); // desativa captcha do FormSubmit
+
+        fetch('https://formsubmit.co/ajax/suporteharvey@gmail.com', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: formData
+        })
+        .then(res => res.json())
+        .then(data => {
+          alert('Cadastro enviado por e-mail com sucesso! Em breve retornaremos.');
+        })
+        .catch(err => {
+          console.error(err);
+          alert('Houve um erro ao enviar. Tente novamente ou use o WhatsApp.');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
